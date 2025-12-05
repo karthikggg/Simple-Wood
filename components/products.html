@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/products.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+  </head>
+
+  <body>
+    <div id="header"></div>
+    <div class="main-products">
+      <div class="top-banner">
+        <p><span>Home > </span> New Luma Yoga collection</p>
+        <h1>Simple Wood Chair Collection</h1>
+      </div>
+      <div>
+        <div class="filter-and-products">
+          <div class="filter-section">
+            <div class="shopping-options">
+              <h1>Shopping Options</h1>
+              <hr />
+              <div class="categories">
+                <h3>
+                  Styles
+                  <svg>
+                    <use xlink:href="../assets/header/vector.svg"></use>
+                  </svg>
+                </h3>
+                <ul>
+                  <!--list goes here -->
+                </ul>
+              </div>
+              <hr />
+              <div class="categories">
+                <h3>
+                  Categories<svg>
+                    <use xlink:href="../assets/header/vector.svg"></use>
+                  </svg>
+                </h3>
+                <ul>
+                  <!--list goes here -->
+                </ul>
+              </div>
+              <hr />
+              <div class="size">
+                <h3>
+                  Size<svg>
+                    <use xlink:href="../assets/header/vector.svg"></use>
+                  </svg>
+                </h3>
+                <ul>
+                  <!--list goes here -->
+                </ul>
+              </div>
+              <hr />
+              <div class="price">
+                <h3>
+                  Price<svg>
+                    <use xlink:href="../assets/header/vector.svg"></use>
+                  </svg>
+                </h3>
+                <ul>
+                  <!--list goes here -->
+                </ul>
+              </div>
+              <hr />
+              <div class="color">
+                <h3>
+                  Color<svg>
+                    <use xlink:href="../assets/header/vector.svg"></use>
+                  </svg>
+                </h3>
+                <ul>
+                  <!--list goes here -->
+                </ul>
+              </div>
+              <hr />
+            </div>
+            <div class="compare-products">
+              <h3>Compare Products</h3>
+              <p>You have no items to compare.</p>
+            </div>
+            <div class="wishlist">
+              <h3>My Wish List</h3>
+              <p>You have no items in your wish list.</p>
+            </div>
+          </div>
+          <div class="products-list">
+            <div class="sorting">
+              <div class="item-count">
+                <p>Showing 1-12 of 30 results</p>
+              </div>
+              <div class="sort-by">
+                <label for="sort">Sort by:</label>
+                <select name="sort" id="sort">
+                  <option value="popularity">Popularity</option>
+                  <option value="rating">Average rating</option>
+                  <option value="newness">Newness</option>
+                  <option value="price-low-high">Price: low to high</option>
+                  <option value="price-high-low">Price: high to low</option>
+                </select>
+                <img src="../assets/header/up-arrow.png" alt="" />
+              </div>
+            </div>
+            <div class="products">
+              <div class="product-1">
+                <img src="../assets/header/product-1.png" alt="Product 1" />
+                <h3>Modern Chair</h3>
+                <p><span class="strike-out">$45</span>$150.00</p>
+                <div class="rating">
+                  <span style="color: rgb(241, 179, 8)">★</span>
+                  <span style="color: rgb(241, 179, 8)">★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span class="total-reviews">3 reviews</span>`
+                </div>
+              </div>
+              <div class="product-2">
+                <img src="../assets/header/product-2.png" alt="Product 2" />
+                <h3>Modern Chair</h3>
+                <p><span class="strike-out">$45</span>$150.00</p>
+                <div class="rating">
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span class="total-reviews">3 reviews</span>`
+                </div>
+              </div>
+              <div class="product-3">
+                <img src="../assets/header/product-3.png" alt="Product 3" />
+                <h3>Modern Chair</h3>
+                <p><span class="strike-out">$45</span>$150.00</p>
+                <div class="rating">
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span class="total-reviews">3 reviews</span>
+                </div>
+              </div>
+              <div class="product-3">
+                <img src="../assets/header/product-3.png" alt="Product 3" />
+                <h3>Modern Chair</h3>
+                <p><span class="strike-out">$45</span>$150.00</p>
+                <div class="rating">
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span>★</span>
+                  <span class="total-reviews">3 reviews</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="footer"></div>
+    </div>
+    <script>
+      (async () => {
+        // Load header
+        const headerEl = await document.getElementById("header");
+        const footerE1 = await document.getElementById("footer");
+        const resFooter = await fetch("./footer.html");
+        const resHeader = await fetch("./header.html");
+        console.log(resHeader + "hi");
+        if (resHeader.ok && resFooter.ok) {
+          headerEl.innerHTML = await resHeader.text();
+          footerE1.innerHTML = await resFooter.text();
+        } else {
+          console.warn("Header include failed", resHeader.status);
+        }
+      })();
+    </script>
+  </body>
+</html>
